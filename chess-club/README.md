@@ -17,7 +17,7 @@ The backend (the server that handles real-time communication) is set up separate
 - **Team mode** — students are randomly split into a White team and a Black team and vote only on their own team's moves. Each student sees a big team banner, and a team's votes are shown only to that team
 - **Observe mode** — students watch while voting is off
 - **Teacher tools** — paste a FEN or a PGN, step through moves, draw arrows and color squares for students, a lesson library, copy/download the game as PGN
-- **Stockfish analysis** (teacher only) — eval bar and best lines, running in the teacher's browser. It can also score students' votes by how far each is behind the engine's top move, with a leaderboard (lowest average wins)
+- **Stockfish analysis** (teacher only) — eval bar and best lines, running in the teacher's browser. It can also score students' votes by how far below optimal each one is, with a leaderboard (lowest average wins)
 - **Rooms** — run separate groups with room codes, or just use the main room
 
 ---
@@ -84,7 +84,8 @@ If `teacherPasswordEnabled` is `true`, the teacher is asked for the password (it
 - **Position** — paste a FEN or a PGN and click Load. *Save* stores the position in the lesson library along with the student instructions; use *Prev* / *Next* to move through a lesson. *Export* / *Import* move the library to another computer (it is saved in your browser)
 - **Marks** — right-drag on the board to draw an arrow; right-click a square to color it red, or Option+right-click (Alt+right-click on Windows) for green. Students see them; *Clear marks* removes them
 - **Engine** — switch it on for an eval bar and the best lines. Students never see it unless you tick *Show best-move arrow* and share your screen
-- **Scoring** — tick *Score votes with the engine when revealed*. Each revealed vote is scored by how many pawns it is behind the engine's top move (at most 10 per move); the leaderboard shows each student's average — lowest wins. Scores keep adding up until you click *Reset scores*
+- **Hide eval / Reveal eval** — in the Votes box. While the eval is hidden, the engine's grades stay off the vote bars and students' screens, and the leaderboard waits; *Reveal eval* shows everything at once
+- **Scoring** — tick *Score votes with the engine when revealed*. Each revealed vote is scored by how far below optimal it is, in pawns (at most 10 per move); the leaderboard shows each student's average — lowest wins. Scores keep adding up until you click *Reset scores*
 - **Rooms** — everyone uses the main room by default. *New room* makes a separate room with a code; share the student link it shows (it looks like `…/chess-club/?room=K7Q2`)
 
 ---
