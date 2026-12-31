@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Sends an old science.mom address to a page on another site. Used by the files in /redirects/. -->
+{%- if page.course_path -%}{%- assign target = site.courses_url | append: page.course_path -%}{%- else -%}{%- assign target = page.target -%}{%- endif %}
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <link rel="canonical" href="{{ target }}" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url={{ target }}" />
+    <script>location.replace("{{ target }}");</script>
+  </head>
+  <body>
+    <p>This page has moved. <a href="{{ target }}">Continue to the new page</a>.</p>
+  </body>
+</html>
